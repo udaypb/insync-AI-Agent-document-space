@@ -1,0 +1,82 @@
+.insyncIllustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--text-primary, #e6edf3);
+  font-family: var(--font-inter, ui-sans-serif, system-ui, sans-serif);
+}
+
+.insyncIllustration__backdrop {
+  fill: color-mix(in srgb, var(--bg-secondary, #161b22) 94%, var(--accent-color, #58a6ff) 6%);
+  stroke: var(--border-color, #30363d);
+}
+
+.insyncIllustration__halo { opacity: .72; }
+.insyncIllustration__connector,
+.insyncIllustration__workflowConnector {
+  fill: none;
+  stroke: color-mix(in srgb, var(--border-color, #30363d) 72%, var(--accent-color, #58a6ff) 28%);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+.insyncIllustration__connector--strong { stroke: var(--accent-color, #58a6ff); stroke-dasharray: none; }
+.insyncIllustration__arrowHead { fill: var(--accent-color, #58a6ff); }
+
+.insyncIllustration__nodeSurface,
+.insyncIllustration__workflowNode > rect {
+  fill: var(--bg-color, #0b0f19);
+  stroke: var(--border-color, #30363d);
+  stroke-width: 1.5;
+}
+.insyncIllustration__agent .insyncIllustration__nodeSurface,
+.insyncIllustration__workflowNode--agent > rect {
+  fill: color-mix(in srgb, var(--bg-color, #0b0f19) 86%, var(--color-agent, #a78bfa) 14%);
+  stroke: color-mix(in srgb, var(--border-color, #30363d) 48%, var(--color-agent, #a78bfa) 52%);
+  stroke-dasharray: 4 3;
+}
+.insyncIllustration__glyph { fill: color-mix(in srgb, var(--accent-color, #58a6ff) 23%, transparent); stroke: var(--accent-color, #58a6ff); }
+.insyncIllustration__agent .insyncIllustration__glyph { fill: color-mix(in srgb, var(--color-agent, #a78bfa) 20%, transparent); stroke: var(--color-agent, #a78bfa); }
+.insyncIllustration__glyphLine { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
+
+.insyncIllustration__document,
+.insyncIllustration__workflowNode--document > rect {
+  fill: var(--bg-color, #0b0f19);
+  stroke: color-mix(in srgb, var(--border-color, #30363d) 55%, var(--accent-color, #58a6ff) 45%);
+  stroke-width: 1.5;
+}
+.insyncIllustration__fold { fill: none; stroke: var(--border-color, #30363d); stroke-linejoin: round; }
+.insyncIllustration__documentLine { fill: none; stroke: var(--text-secondary, #8b949e); stroke-linecap: round; stroke-width: 2; opacity: .72; }
+.insyncIllustration__scopeBar { fill: var(--accent-color, #58a6ff); opacity: .72; }
+
+.insyncIllustration__permissionPill,
+.insyncIllustration__scopeTag rect {
+  fill: color-mix(in srgb, var(--bg-color, #0b0f19) 84%, var(--color-success, #4ade80) 16%);
+  stroke: color-mix(in srgb, var(--border-color, #30363d) 50%, var(--color-success, #4ade80) 50%);
+}
+.insyncIllustration__check { fill: none; stroke: var(--color-success, #4ade80); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
+.insyncIllustration__pillText { fill: var(--text-primary, #e6edf3); font-size: 10px; font-weight: 650; }
+
+.insyncIllustration__labelGroup rect { fill: var(--bg-color, #0b0f19); stroke: var(--border-color, #30363d); }
+.insyncIllustration__labelGroup text { fill: var(--text-secondary, #8b949e); font-size: 10px; font-weight: 600; }
+.insyncIllustration__labelGroup--agent rect { stroke: color-mix(in srgb, var(--border-color, #30363d) 55%, var(--color-agent, #a78bfa) 45%); stroke-dasharray: 3 2; }
+.insyncIllustration__labelGroup--agent text { fill: var(--color-agent, #a78bfa); }
+
+.insyncIllustration__audit rect,
+.insyncIllustration__reviewTag rect { fill: var(--bg-color, #0b0f19); stroke: var(--border-color, #30363d); }
+.insyncIllustration__audit circle { fill: none; stroke: var(--text-secondary, #8b949e); }
+.insyncIllustration__audit path { fill: none; stroke: var(--text-secondary, #8b949e); stroke-linecap: round; }
+.insyncIllustration__audit text,
+.insyncIllustration__reviewTag text { fill: var(--text-secondary, #8b949e); font-size: 10px; font-weight: 600; }
+
+.insyncIllustration__workflowNode text { fill: var(--text-primary, #e6edf3); font-size: 11px; font-weight: 650; }
+.insyncIllustration__workflowNode .insyncIllustration__nodeCaption { fill: var(--text-secondary, #8b949e); font-size: 8px; font-weight: 500; }
+.insyncIllustration__botFace { fill: color-mix(in srgb, var(--color-agent, #a78bfa) 18%, transparent); stroke: var(--color-agent, #a78bfa); }
+.insyncIllustration__botLine { fill: none; stroke: var(--color-agent, #a78bfa); stroke-linecap: round; stroke-width: 1.8; }
+.insyncIllustration__identityRing { fill: color-mix(in srgb, var(--color-success, #4ade80) 10%, transparent); stroke: color-mix(in srgb, var(--border-color, #30363d) 45%, var(--color-success, #4ade80) 55%); }
+.insyncIllustration__shield { fill: color-mix(in srgb, var(--accent-color, #58a6ff) 12%, transparent); stroke: var(--accent-color, #58a6ff); stroke-linejoin: round; }
+.insyncIllustration__proposalPill rect { fill: color-mix(in srgb, var(--color-agent, #a78bfa) 15%, transparent); stroke: color-mix(in srgb, var(--border-color, #30363d) 45%, var(--color-agent, #a78bfa) 55%); }
+.insyncIllustration__proposalPill text { fill: var(--color-agent, #a78bfa); font-size: 7px; }
+.insyncIllustration__scopeTag circle { fill: var(--color-success, #4ade80); }
+.insyncIllustration__scopeTag text { fill: var(--text-primary, #e6edf3); font-size: 10px; font-weight: 600; }
+.insyncIllustration__reviewTag path { fill: none; stroke: var(--color-success, #4ade80); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+

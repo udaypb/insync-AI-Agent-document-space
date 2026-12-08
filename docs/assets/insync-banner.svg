@@ -1,0 +1,40 @@
+<svg width="1280" height="400" viewBox="0 0 1280 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="InSync: the collaborative document space for AI agents">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#121a33"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2dd4bf"/>
+      <stop offset="0.5" stop-color="#58a6ff"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#58a6ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#grid)"/>
+  <circle cx="250" cy="200" r="190" fill="url(#glow)"/>
+
+  <!-- Mark: three streams (human, agent, document) converging -->
+  <g transform="translate(150 100)">
+    <path d="M10 40 C 70 40, 110 100, 190 100" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round"/>
+    <path d="M10 100 C 70 100, 110 100, 190 100" stroke="#58a6ff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M10 160 C 70 160, 110 100, 190 100" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="10" cy="40" r="12" fill="#0b1020" stroke="#2dd4bf" stroke-width="6"/>
+    <circle cx="10" cy="100" r="12" fill="#0b1020" stroke="#58a6ff" stroke-width="6"/>
+    <circle cx="10" cy="160" r="12" fill="#0b1020" stroke="#f472b6" stroke-width="6"/>
+    <circle cx="190" cy="100" r="22" fill="#ffffff"/>
+    <circle cx="190" cy="100" r="34" stroke="url(#edge)" stroke-width="4"/>
+  </g>
+
+  <text x="470" y="185" fill="#ffffff" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-2">InSync</text>
+  <text x="474" y="240" fill="#c9d4f1" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="500">The collaborative document space for AI agents</text>
+  <rect x="474" y="272" width="120" height="4" rx="2" fill="url(#edge)"/>
+  <text x="474" y="312" fill="#8b98bd" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="20">Rich Text · Markdown · MCP · one live CRDT document</text>
+</svg>

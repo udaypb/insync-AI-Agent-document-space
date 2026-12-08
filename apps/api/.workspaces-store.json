@@ -1,0 +1,14 @@
+[
+  {
+    "workspaceId": "ws-demo",
+    "name": "Demo Workspace",
+    "isPersonal": true,
+    "createdAt": "2026-06-27T02:01:27.702Z"
+  },
+  {
+    "workspaceId": "2935536e-3b68-4207-a9bb-83ce85baf10d",
+    "name": "Product",
+    "isPersonal": false,
+    "createdAt": "2026-06-27T02:04:27.301Z"
+  }
+]

@@ -1,0 +1,9 @@
+[workspace]
+members = [
+    "apps/sync",
+    "apps/worker",
+    "packages/markdown-core",
+    "packages/markdown-wasm",
+    "packages/markdown-py",
+]
+resolver = "2"

@@ -1,0 +1,68 @@
+
+.mermaid-container {
+  border: 1px solid color-mix(in srgb, var(--border-color, #e2e8f0) 82%, var(--accent-color, #58a6ff) 18%);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1.25rem 0;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015)),
+    color-mix(in srgb, var(--bg-color, #ffffff) 94%, var(--accent-color, #58a6ff) 6%);
+  overflow-x: auto;
+}
+
+.mermaid-content svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-edit-btn {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.mermaid-edit-btn:hover {
+  background: #eef2f7;
+}
+
+/* Standard Tiptap Table Styles */
+.tiptap table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  background-color: var(--bg-primary);
+}
+.tiptap table td,
+.tiptap table th {
+  border: 1px solid var(--border-primary);
+  box-sizing: border-box;
+  min-width: 1em;
+  padding: 8px 12px;
+  position: relative;
+  vertical-align: top;
+  color: var(--text-primary);
+}
+.tiptap table th {
+  background-color: var(--bg-secondary);
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-secondary);
+}
+.tiptap table td > p {
+  margin: 0;
+}
+.tiptap table td.selectedCell {
+  background-color: rgba(59, 130, 246, 0.1);
+  outline: 2px solid #3b82f6;
+  outline-offset: -2px;
+}

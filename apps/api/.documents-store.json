@@ -1,0 +1,23 @@
+[
+  {
+    "documentId": "3ab01af9-a526-42e5-9650-854f212ceac5",
+    "workspaceId": "2935536e-3b68-4207-a9bb-83ce85baf10d",
+    "folderId": null,
+    "title": "Launch Plan",
+    "isArchived": false,
+    "createdAt": "2026-06-27T02:04:27.320Z",
+    "updatedAt": "2026-06-27T02:05:08.434Z",
+    "createdByUserId": "demo-user"
+  },
+  {
+    "documentId": "5b6711c1-bdcf-4bb8-a861-f60eddab0f8d",
+    "workspaceId": "ws-demo",
+    "folderId": null,
+    "title": "Untitled Document",
+    "isArchived": false,
+    "createdAt": "2026-06-27T06:05:34.823Z",
+    "updatedAt": "2026-06-27T07:10:12.805Z",
+    "createdByUserId": "demo-user",
+    "template": ""
+  }
+]

@@ -1,0 +1,34 @@
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+.env
+.env.local
+.env.*.local
+
+.DS_Store
+
+
+audit/state/
+.insync-sync/
+
+target/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Next.js static export output
+apps/web/out/
+
+# Temp patch files
+patch_*.py
+*.patch
+
+
+# Local API store (written at runtime when USE_LOCAL_DB=true)
+db.json

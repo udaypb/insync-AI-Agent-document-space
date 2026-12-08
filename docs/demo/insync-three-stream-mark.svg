@@ -1,0 +1,43 @@
+<svg width="520" height="320" viewBox="0 0 520 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="streamTop" x1="164" y1="73" x2="358" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffa3b1"/>
+      <stop offset="0.48" stop-color="#d46cff"/>
+      <stop offset="1" stop-color="#7d68ff"/>
+    </linearGradient>
+    <linearGradient id="streamMiddle" x1="130" y1="120" x2="337" y2="251" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff9fc0"/>
+      <stop offset="0.5" stop-color="#c970ff"/>
+      <stop offset="1" stop-color="#8292ff"/>
+    </linearGradient>
+    <linearGradient id="streamBottom" x1="107" y1="166" x2="318" y2="274" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbfa5"/>
+      <stop offset="0.47" stop-color="#e868ef"/>
+      <stop offset="1" stop-color="#8c64ff"/>
+    </linearGradient>
+    <filter id="softGlow" x="82" y="48" width="302" height="252" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.72 0 0 0 0 0.36 0 0 0 0 1 0 0 0 0.26 0"/>
+      <feBlend in2="BackgroundImageFix" mode="normal" result="glow"/>
+      <feBlend in="SourceGraphic" in2="glow" mode="normal"/>
+    </filter>
+  </defs>
+  <g filter="url(#softGlow)" stroke-linecap="round" stroke-linejoin="round">
+    <path
+      d="M165 73C207 155 270 199 357 224"
+      stroke="url(#streamTop)"
+      stroke-width="15"
+    />
+    <path
+      d="M130 121C183 178 247 223 337 251"
+      stroke="url(#streamMiddle)"
+      stroke-width="13"
+    />
+    <path
+      d="M107 167C165 203 234 247 317 274"
+      stroke="url(#streamBottom)"
+      stroke-width="11"
+    />
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+.venv
+*.new
+*.new2
+src/
+node_modules/
+.audit-store.json
+.comments-store.json
+.documents-store.json
+.folders-store.json
+.workspaces-store.json
+tests/

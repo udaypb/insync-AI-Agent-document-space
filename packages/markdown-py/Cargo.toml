@@ -1,0 +1,13 @@
+[package]
+name = "insync-markdown-py"
+version = "0.0.0"
+edition = "2021"
+
+[lib]
+name = "insync_markdown"
+crate-type = ["cdylib"]
+
+[dependencies]
+insync-markdown-core = { path = "../markdown-core" }
+pyo3 = { version = "0.20", features = ["extension-module"] }
+pythonize = "0.20"

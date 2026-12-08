@@ -1,0 +1,32 @@
+.uiTabs {
+  display: flex;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  gap: 2px;
+}
+
+.uiTabs__tab {
+  background: transparent;
+  border: none;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.uiTabs__tab:hover:not(.uiTabs__tab--active) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.uiTabs__tab--active {
+  background: var(--bg-color);
+  color: var(--accent-color);
+  box-shadow: var(--shadow-sm);
+}

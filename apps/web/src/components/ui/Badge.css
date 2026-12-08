@@ -1,0 +1,78 @@
+.uiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.uiBadge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Tone variants */
+.uiBadge--live {
+  color: var(--color-success);
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.uiBadge--live .uiBadge__dot {
+  background: var(--color-success);
+}
+
+.uiBadge--review {
+  color: var(--color-danger);
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.uiBadge--review .uiBadge__dot {
+  background: var(--color-danger);
+}
+
+.uiBadge--quiet {
+  color: var(--text-secondary);
+  background: rgba(161, 161, 170, 0.1);
+  border-color: rgba(161, 161, 170, 0.3);
+}
+
+.uiBadge--quiet .uiBadge__dot {
+  background: var(--text-secondary);
+}
+
+.uiBadge--agent {
+  color: var(--color-agent);
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.uiBadge--agent .uiBadge__dot {
+  background: var(--color-agent);
+}
+
+.uiBadge--success {
+  color: var(--color-success);
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.uiBadge--success .uiBadge__dot {
+  background: var(--color-success);
+}
+
+.uiBadge--warning {
+  color: var(--color-warning);
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.uiBadge--warning .uiBadge__dot {
+  background: var(--color-warning);
+}

@@ -1,0 +1,10 @@
+[project]
+name = "insync-services"
+version = "0.0.0"
+description = "Python backend services for Insync."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["apps", "packages"]

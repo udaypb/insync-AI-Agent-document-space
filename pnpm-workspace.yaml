@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "packages/*/pkg"
+  - "infra/*"
+allowBuilds:
+  browser-tabs-lock: true
+  esbuild: true
+  leveldown: true
+  sharp: true
+  unrs-resolver: true

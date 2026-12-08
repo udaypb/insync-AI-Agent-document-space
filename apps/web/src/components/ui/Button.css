@@ -1,0 +1,117 @@
+.uiButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+
+.uiButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.uiButton:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Suppress focus ring for mouse/touch interactions */
+.uiButton:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Sizes */
+.uiButton--sm {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}
+
+.uiButton--md {
+  font-size: 0.9rem;
+  padding: 8px 16px;
+}
+
+.uiButton--lg {
+  font-size: 1rem;
+  padding: 10px 20px;
+}
+
+/* Variants */
+.uiButton--primary {
+  background: var(--accent-color);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.uiButton--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.uiButton--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.uiButton--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.uiButton--ghost.uiButton--active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.uiButton--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+
+.uiButton--icon.uiButton--sm {
+  width: 28px;
+  height: 28px;
+}
+
+.uiButton--icon.uiButton--lg {
+  width: 44px;
+  height: 44px;
+}
+
+.uiButton--icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.uiButton--icon.uiButton--active {
+  color: var(--accent-color);
+  background: var(--accent-glow);
+}
+
+.uiButton--danger {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+}
+
+.uiButton--danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.uiButton--danger.uiButton--active {
+  background: rgba(248, 113, 113, 0.15);
+}

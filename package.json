@@ -1,0 +1,29 @@
+{
+  "name": "insync",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @insync/web dev",
+    "dev:all": "concurrently -c \"cyan,magenta,blue,yellow,green\" \"pnpm dev:web\" \"pnpm dev:api\" \"pnpm dev:sync\" \"pnpm dev:mcp\" \"pnpm dev:worker\"",
+    "dev:web": "pnpm --filter @insync/web dev",
+    "dev:api": "python3 apps/api/main.py",
+    "dev:sync": "cargo run --manifest-path apps/sync/Cargo.toml",
+    "dev:mcp": "pnpm --filter @insync/mcp dev",
+    "dev:worker": "cargo run --manifest-path apps/worker/Cargo.toml",
+    "build": "pnpm --recursive --filter \"./packages/*\" --filter \"./apps/*\" build",
+    "build:web": "pnpm --filter @insync/web build",
+    "check:python": "python3 -m compileall apps packages/py_shared",
+    "typecheck": "pnpm --recursive --filter \"./packages/*\" --filter \"./apps/*\" typecheck",
+    "test": "pnpm --recursive --filter \"./packages/*\" --filter \"./apps/*\" test",
+    "e2e:oauth-mcp:local": "pnpm --filter @insync/mcp build && node scripts/e2e-oauth-mcp-local.mjs",
+    "test:e2e-utils": "node --test scripts/e2e-utils.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "concurrently": "^10.0.3",
+    "playwright": "^1.61.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

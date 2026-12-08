@@ -1,0 +1,17 @@
+{
+  "name": "@insync/benchmark",
+  "version": "1.0.0",
+  "description": "Multi-agent concurrency benchmark for Insync CRDT engine",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test protocol.test.js",
+    "test:integration": "node run-suite.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0",
+    "y-websocket": "^2.0.4",
+    "yjs": "^13.6.14"
+  }
+}

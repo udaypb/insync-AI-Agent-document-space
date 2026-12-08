@@ -1,0 +1,47 @@
+.uiInput {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.uiInput::placeholder {
+  color: var(--text-secondary);
+}
+
+.uiInput:focus {
+  border-color: var(--border-focus);
+}
+
+.uiInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Wrapper for icon-adorned inputs */
+.uiInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.uiInputIconLeft {
+  position: absolute;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+
+/* Input with left icon gets padding so text doesn't overlap the icon */
+.uiInputHasLeftIcon {
+  padding-left: 36px;
+}

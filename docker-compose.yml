@@ -1,0 +1,98 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+      - NEXT_PUBLIC_SYNC_URL=ws://localhost:4001
+      - NEXT_PUBLIC_AUTH_PROVIDER=${NEXT_PUBLIC_AUTH_PROVIDER:-dev}
+      - NEXT_PUBLIC_AUTH0_DOMAIN=${NEXT_PUBLIC_AUTH0_DOMAIN:-}
+      - NEXT_PUBLIC_AUTH0_CLIENT_ID=${NEXT_PUBLIC_AUTH0_CLIENT_ID:-}
+      - NEXT_PUBLIC_AUTH0_AUDIENCE=${NEXT_PUBLIC_AUTH0_AUDIENCE:-https://api.insync.local}
+      - NEXT_PUBLIC_AUTH0_REDIRECT_URI=${NEXT_PUBLIC_AUTH0_REDIRECT_URI:-http://localhost:3000/auth/callback}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    depends_on:
+      - api
+      - sync
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - SYNC_URL=http://sync:4001
+      - INSYNC_METADATA_STORE=local
+      - INSYNC_METADATA_FILE=/data/metadata.json
+      - API_BASE_URL=http://localhost:4000
+      - MCP_PUBLIC_URL=http://localhost:4002/mcp
+      - INSYNC_WEB_URL=http://localhost:3000
+      - INTERNAL_SERVICE_TOKEN=${INTERNAL_SERVICE_TOKEN:-local-dev-sync-api-token}
+      - MCP_PAIRING_SERVICE_TOKEN=${MCP_PAIRING_SERVICE_TOKEN:-local-dev-mcp-pairing-token}
+      - AUTH_PROVIDER=${AUTH_PROVIDER:-dev}
+      - INSYNC_ENABLE_DEV_AUTH=${INSYNC_ENABLE_DEV_AUTH:-true}
+      - INSYNC_ALLOWED_ORIGINS=${INSYNC_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      - AUTH0_DOMAIN=${AUTH0_DOMAIN:-}
+      - AUTH0_ISSUER=${AUTH0_ISSUER:-}
+      - AUTH0_AUDIENCE=${AUTH0_AUDIENCE:-https://api.insync.local}
+      - AUTH0_JWKS_URL=${AUTH0_JWKS_URL:-}
+      - AUTH0_ALGORITHMS=${AUTH0_ALGORITHMS:-RS256}
+      - AUTH0_ALLOWED_CLIENT_IDS=${AUTH0_ALLOWED_CLIENT_IDS:-}
+      - INSYNC_DEMO_USER_ID=${INSYNC_DEMO_USER_ID:-demo-user}
+      - INSYNC_DEMO_USER_EMAIL=${INSYNC_DEMO_USER_EMAIL:-demo@local.insync}
+      - INSYNC_DEMO_USER_NAME=${INSYNC_DEMO_USER_NAME:-Demo User}
+    volumes:
+      - api_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  sync:
+    build:
+      context: .
+      dockerfile: apps/sync/Dockerfile
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - API_URL=http://api:4000
+      - INTERNAL_SERVICE_TOKEN=${INTERNAL_SERVICE_TOKEN:-local-dev-sync-api-token}
+      - INSYNC_SYNC_SNAPSHOT_DIR=/data/sync
+      # Audit-history diffs still need S3 (BUCKET_NAME).
+    volumes:
+      - sync_data:/data/sync
+    depends_on:
+      api:
+        condition: service_healthy
+
+  mcp:
+    build:
+      context: .
+      dockerfile: apps/mcp/Dockerfile
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+      - API_URL=http://api:4000
+      - SYNC_URL=http://sync:4001
+      - INTERNAL_SERVICE_TOKEN=${INTERNAL_SERVICE_TOKEN:-local-dev-sync-api-token}
+      - MCP_PAIRING_SERVICE_TOKEN=${MCP_PAIRING_SERVICE_TOKEN:-local-dev-mcp-pairing-token}
+      - OAUTH_METADATA_URL=http://localhost:4000/.well-known/oauth-protected-resource
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4002/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  api_data:
+  sync_data:

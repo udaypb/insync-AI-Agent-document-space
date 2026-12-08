@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InSync Architecture Map</title>
+<style>
+  :root {
+    --bg-color: #0d1117;
+    --bg-secondary: #161b22;
+    --border-color: #30363d;
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-purple: #bc8cff;
+    --accent-orange: #d29922;
+    --built-color: #238636;
+    --pending-color: #21262d;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    width: 400px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+  }
+
+  .sidebar h1 {
+    font-size: 1.5rem;
+    margin: 0 0 10px 0;
+    font-weight: 600;
+  }
+
+  .sidebar p.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0 0 30px 0;
+    line-height: 1.5;
+  }
+
+  .details-pane {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: auto;
+    flex-grow: 1;
+    display: none;
+    flex-direction: column;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .details-pane.active {
+    display: flex;
+  }
+
+  .details-pane h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .status-built {
+    background: rgba(63, 185, 80, 0.15);
+    color: var(--accent-green);
+    border: 1px solid rgba(63, 185, 80, 0.4);
+  }
+
+  .status-pending {
+    background: rgba(139, 148, 158, 0.1);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin: 20px 0 5px 0;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .details-content {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .ai-native-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(188, 140, 255, 0.05);
+    border-left: 3px solid var(--accent-purple);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .ai-native-box strong {
+    color: var(--accent-purple);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+  }
+
+  .canvas {
+    flex-grow: 1;
+    position: relative;
+    background-image: 
+      radial-gradient(var(--border-color) 1px, transparent 1px),
+      radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 40px;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+  }
+
+  .node {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .node:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(88, 166, 255, 0.15);
+  }
+
+  .node.active {
+    border-color: var(--accent-blue);
+    background: rgba(88, 166, 255, 0.05);
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.4);
+  }
+
+  .node.built {
+    border-top: 4px solid var(--accent-green);
+  }
+
+  .node.pending {
+    border-top: 4px solid var(--text-secondary);
+  }
+
+  .node-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+  }
+
+  .node h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+  }
+
+  .node p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* Specific Positions */
+  #node-clients { grid-column: 1 / span 3; grid-row: 1; display: flex; flex-direction: row; justify-content: center; gap: 20px; background: none; border: none; box-shadow: none; padding: 0; pointer-events: none;}
+  .sub-node { pointer-events: auto; width: 250px; }
+  
+  #node-web { border-top: 4px solid var(--accent-green); }
+  #node-mcp { border-top: 4px solid var(--text-secondary); }
+
+  #node-sync { grid-column: 1; grid-row: 2; }
+  #node-api { grid-column: 2; grid-row: 2; }
+  #node-worker { grid-column: 3; grid-row: 2; }
+
+  #node-shared { grid-column: 1 / span 3; grid-row: 3; max-width: 400px; margin: 0 auto; }
+
+  /* Connections (Pseudo elements for lines) */
+  .connection-lines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  path.line {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    animation: flow 20s linear infinite;
+  }
+
+  @keyframes flow {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px 0;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h1>InSync Architecture Map</h1>
+    <p class="subtitle">Interactive blueprint of the AI-Native Collaborative Document Workspace.</p>
+    
+    <div id="empty-state" class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="opacity: 0.5; margin-bottom: 10px;">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <p>Select a node on the canvas to view requirements, progress, and AI-native design principles.</p>
+    </div>
+
+    <div id="details-pane" class="details-pane">
+      <h2 id="detail-title">Component Name <span id="detail-status" class="status-badge status-pending">Pending</span></h2>
+      
+      <div class="section-label">What it does</div>
+      <div id="detail-desc" class="details-content">Description goes here.</div>
+
+      <div class="section-label">Requirements & Stack</div>
+      <ul id="detail-reqs" class="details-content" style="padding-left: 20px; margin: 5px 0;">
+        <li>Req 1</li>
+      </ul>
+
+      <div class="ai-native-box">
+        <strong>Why is it AI-Native?</strong>
+        <span id="detail-ai" class="details-content">Explanation of AI architecture.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas">
+    
+    <!-- SVG for connection lines -->
+    <svg class="connection-lines" width="100%" height="100%">
+      <!-- Lines will be dynamically positioned, but we can hardcode some generic ones if needed, or use CSS absolute lines. For simplicity, we'll draw some abstract lines behind. -->
+    </svg>
+
+    <div class="arch-grid">
+      
+      <!-- Tier 1: Clients -->
+      <div id="node-clients">
+        <div class="node sub-node built" data-id="web">
+          <div class="node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <h3>Web App (Frontend)</h3>
+          <p>Browser-based React Editor</p>
+        </div>
+
+        <div class="node sub-node pending" data-id="mcp">
+          <div class="node-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2c0 1.1-.9 2-2 2a2 2 0 0 1-2-2c0-1.1.9-2 2-2z"/><path d="M10 22v-4.5"/><path d="M14 22v-4.5"/><path d="M12 17.5V11"/><path d="M6 13h12"/></svg>
+          </div>
+          <h3>MCP Server</h3>
+          <p>Agent Integration Gateway</p>
+        </div>
+      </div>
+
+      <!-- Tier 2: Services -->
+      <div class="node pending" id="node-sync" data-id="sync">
+        <div class="node-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/><path d="M6 8L2 12L6 16"/></svg>
+        </div>
+        <h3>Sync Service</h3>
+        <p>CRDT WebSocket Collab</p>
+      </div>
+
+      <div class="node pending" id="node-api" data-id="api">
+        <div class="node-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+        </div>
+        <h3>API Service</h3>
+        <p>Metadata & Authorization</p>
+      </div>
+
+      <div class="node pending" id="node-worker" data-id="worker">
+        <div class="node-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </div>
+        <h3>Worker</h3>
+        <p>Snapshots & Cleanup</p>
+      </div>
+
+      <!-- Tier 3: Shared Core -->
+      <div class="node built" id="node-shared" data-id="shared">
+        <div class="node-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <h3>Shared Core (Rust WASM + Types)</h3>
+        <p>Markdown Engine & Schemas</p>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  const data = {
+    web: {
+      title: "Web App (Frontend)",
+      status: "In Progress / Partially Built",
+      statusClass: "status-built",
+      desc: "The Next.js React application housing the Document Editor, Workspace Dashboard, and UI. It provides two views: Rich Text (Tiptap) and Markdown (CodeMirror).",
+      reqs: [
+        "Next.js / React / TypeScript",
+        "Vanilla CSS",
+        "Radix UI for accessible Modals",
+        "Tiptap with Yjs Collaboration extension"
+      ],
+      ai: "Unlike standard editors, it natively understands agent identities and proposals. An agent's edit isn't hidden under a human's user account—it appears in a dedicated 'Proposed Edits' sidebar queue for the human to accept or reject, fully integrating agents into the review workflow."
+    },
+    mcp: {
+      title: "MCP Service",
+      status: "Pending",
+      statusClass: "status-pending",
+      desc: "The Model Context Protocol Server. This is the gateway that external LLMs/Agents connect to in order to read documents and propose edits.",
+      reqs: [
+        "Expose tools: read_markdown, comment, propose_edit",
+        "Token-based authorization",
+        "Apply agent patch to CRDT document"
+      ],
+      ai: "By exposing the document through the Model Context Protocol, we treat AI agents as first-class collaborating clients. Agents read the exact same canonical state (via Markdown projection) and propose changes through formal API paths, enforcing auditability."
+    },
+    sync: {
+      title: "Sync Service",
+      status: "Pending",
+      statusClass: "status-pending",
+      desc: "Handles live WebSockets and CRDT state convergence between multiple browsers and MCP clients.",
+      reqs: [
+        "Yjs WebSocket provider",
+        "Redis Pub/Sub for cross-node scaling",
+        "Presence and cursor broadcasting"
+      ],
+      ai: "CRDTs eliminate 'last-write-wins' data loss. If an AI agent running in the background proposes a structural edit while the human is typing, the Sync service merges the AST perfectly without locking the document."
+    },
+    api: {
+      title: "API Service",
+      status: "Pending",
+      statusClass: "status-pending",
+      desc: "Traditional REST/GraphQL backend for managing workspaces, document metadata, permissions, and audit logs.",
+      reqs: [
+        "DynamoDB-style data modeling",
+        "Auth verification on all routes",
+        "Strict token scope enforcement"
+      ],
+      ai: "Agents must be authorized just like humans. The API ensures that an MCP token generated for 'Read Only' cannot bypass security and write to the document. It also records distinct AI Audit Events."
+    },
+    worker: {
+      title: "Worker Service",
+      status: "Pending",
+      statusClass: "status-pending",
+      desc: "Background tasks for the CRDT data store.",
+      reqs: [
+        "Periodic Yjs snapshotting to S3",
+        "CRDT Update compaction",
+        "Export generation"
+      ],
+      ai: "Agents can produce a massive volume of edits in a short time. The worker service periodically compresses the CRDT update log so the document doesn't crash the human's browser with excessive memory overhead."
+    },
+    shared: {
+      title: "Shared Core",
+      status: "Built",
+      statusClass: "status-built",
+      desc: "The monorepo's shared package. Contains TypeScript type definitions, Auth contracts, and the critical Rust-compiled WASM module for AST conversion.",
+      reqs: [
+        "Rust WASM module (insync-markdown-wasm)",
+        "Zero-latency bidirectional Markdown/Rich Text translation",
+        "Shared TypeScript schema definitions"
+      ],
+      ai: "LLMs write Markdown, Humans write Rich Text. To maintain one canonical document state, this high-performance Rust WASM module translates agent-generated Markdown into CRDT-compatible ProseMirror nodes instantly in the browser."
+    }
+  };
+
+  const nodes = document.querySelectorAll('.node');
+  const detailsPane = document.getElementById('details-pane');
+  const emptyState = document.getElementById('empty-state');
+  
+  const dTitle = document.getElementById('detail-title');
+  const dStatus = document.getElementById('detail-status');
+  const dDesc = document.getElementById('detail-desc');
+  const dReqs = document.getElementById('detail-reqs');
+  const dAi = document.getElementById('detail-ai');
+
+  nodes.forEach(node => {
+    node.addEventListener('click', () => {
+      // Clear active states
+      nodes.forEach(n => n.classList.remove('active'));
+      
+      // Set active
+      node.classList.add('active');
+      
+      // Update data
+      const id = node.getAttribute('data-id');
+      const info = data[id];
+      
+      if (info) {
+        emptyState.style.display = 'none';
+        detailsPane.classList.remove('active'); // trigger reflow
+        void detailsPane.offsetWidth;
+        
+        dTitle.innerHTML = `${info.title} <span id="detail-status" class="status-badge ${info.statusClass}">${info.status}</span>`;
+        dDesc.innerText = info.desc;
+        
+        dReqs.innerHTML = '';
+        info.reqs.forEach(req => {
+          const li = document.createElement('li');
+          li.innerText = req;
+          dReqs.appendChild(li);
+        });
+        
+        dAi.innerText = info.ai;
+        
+        detailsPane.classList.add('active');
+      }
+    });
+  });
+
+</script>
+</body>
+</html>
