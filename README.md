@@ -14,6 +14,7 @@
 [![Live app](https://img.shields.io/badge/▶_Open_InSync-app.insyncdocs.com-58a6ff?style=for-the-badge&labelColor=0b1020)](https://app.insyncdocs.com)
 &nbsp;
 [![MCP](https://img.shields.io/badge/Connect_an_agent-MCP-2dd4bf?style=for-the-badge&labelColor=0b1020)](docs/MCP_SETUP.md)
+[![M8ven Score](https://m8ven.ai/badge/mcp/udaypb-insync-ai-agent-document-space-94jvzd?v=9998fd34ef4bbb877f17e366613b4b6e)](https://m8ven.ai/mcp/udaypb-insync-ai-agent-document-space-94jvzd?s=readme)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
